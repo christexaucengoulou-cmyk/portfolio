@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christ Exaucé NGOULOU — Portfolio</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- FontAwesome (icônes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --main:#00d084;
+      --main2:#00b374;
+      --dark:#0b1220;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f6f7fb;
+      --stroke:rgba(15,23,42,.10);
+      --radius:22px;
+
+      --shadow: 0 18px 60px rgba(15,23,42,.10);
+      --shadow2: 0 30px 90px rgba(15,23,42,.14);
+    }
+
+    /* MODE SOMBRE AUTOMATIQUE */
+    @media (prefers-color-scheme: dark){
+      :root{
+        --dark:#eef2ff;
+        --muted:#9ca3af;
+        --card: rgba(255,255,255,.06);
+        --bg:#05070d;
+        --stroke: rgba(255,255,255,.10);
+        --shadow: 0 18px 60px rgba(0,0,0,.40);
+        --shadow2: 0 30px 90px rgba(0,0,0,.55);
+      }
+    }
+
+    body{
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(900px 450px at 18% 0%, rgba(0,208,132,.18), transparent 70%),
+        radial-gradient(900px 450px at 95% 10%, rgba(59,130,246,.14), transparent 70%),
+        radial-gradient(900px 450px at 60% 110%, rgba(168,85,247,.12), transparent 70%),
+        var(--bg);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    a{ text-decoration: none; }
+    .container{ max-width: 1120px; }
+
+    /* NAV */
+    .navx{
+      position: sticky;
+      top:0;
+      z-index: 999;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--stroke);
+    }
+    @media (prefers-color-scheme: dark){
+      .navx{ background: rgba(10,12,20,.55); }
+    }
+
+    .brand{
+      font-weight: 950;
+      color: var(--dark);
+      letter-spacing: -.6px;
+    }
+    .nav-link{
+      color: var(--dark);
+      font-weight: 800;
+      opacity: .85;
+    }
+    .nav-link:hover{ opacity:1; color: var(--main); }
+
+    /* HERO */
+    .hero{
+      padding: 70px 0 30px 0;
+      position: relative;
+    }
+    .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: rgba(0,208,132,.12);
+      color: var(--main2);
+      font-weight: 900;
+      font-size: 13px;
+      border: 1px solid rgba(0,208,132,.18);
+    }
+
+    .hero h1{
+      font-weight: 950;
+      letter-spacing: -1.3px;
+      line-height: 1.05;
+    }
+    .hero p{
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+      max-width: 60ch;
+    }
+
+    /* Buttons */
+    .btn-main{
+      background: linear-gradient(135deg, var(--main), var(--main2));
+      border: none;
+      font-weight: 900;
+      padding: 13px 18px;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0,208,132,.22);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn-main:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 22px 70px rgba(0,208,132,.26);
+      filter: brightness(.98);
+    }
+
+    .btn-soft{
+      background: rgba(15,23,42,.06);
+      border: 1px solid var(--stroke);
+      font-weight: 900;
+      padding: 13px 18px;
+      border-radius: 16px;
+      color: var(--dark);
+      transition: transform .18s ease;
+    }
+    .btn-soft:hover{ transform: translateY(-2px); }
+
+    /* Section */
+    section{ padding: 52px 0; }
+    .section-title{
+      font-weight: 950;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .section-sub{
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.7;
+      max-width: 70ch;
+    }
+
+    /* Cards */
+    .cardx{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      padding: 18px;
+      height: 100%;
+      box-shadow: var(--shadow);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .cardx:hover{
+      transform: translateY(-5px);
+      box-shadow: var(--shadow2);
+      border-color: rgba(0,208,132,.25);
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--dark);
+      background: rgba(15,23,42,.05);
+      border: 1px solid var(--stroke);
+      padding: 9px 12px;
+      border-radius: 999px;
+      margin: 7px 8px 0 0;
+    }
+
+    /* Portfolio images */
+    .pimg{
+      width:100%;
+      height: 180px;
+      border-radius: 18px;
+      border: 1px solid var(--stroke);
+      background: rgba(15,23,42,.06);
+      overflow:hidden;
+      margin-bottom: 14px;
+    }
+    .pimg img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* CV */
+    .cv-box{
+      background: linear-gradient(135deg, rgba(0,208,132,.12), rgba(59,130,246,.10));
+      border: 1px solid var(--stroke);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* WhatsApp floating button */
+    .whatsapp-float{
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25D366, #16a34a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #fff;
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+      transition: transform .18s ease;
+    }
+    .whatsapp-float:hover{
+      transform: translateY(-4px) scale(1.02);
+      color:#fff;
+    }
+    .whatsapp-float i{ font-size: 26px; }
+
+    /* Fade animation */
+    .fadeUp{
+      animation: fadeUp .8s ease both;
+    }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(16px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer{
+      padding: 28px 0;
+      border-top: 1px solid var(--stroke);
+      color: var(--muted);
+    }
+
+    /* Mobile */
+    @media(max-width: 768px){
+      .hero{ padding-top: 44px; }
+      .hero h1{ font-size: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- WhatsApp Floating Button -->
+<a class="whatsapp-float"
+   href="https://wa.me/242065511047"
+   target="_blank"
+   title="Me contacter sur WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- NAV -->
+<nav class="navx py-2">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between">
+    <a class="brand" href="#home">Christ NGOULOU</a>
+
+    <ul class="nav gap-2">
+      <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
+      <li class="nav-item"><a class="nav-link" href="#skills">Compétences</a></li>
+      <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+      <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+      <li class="nav-item"><a class="nav-link" href="#cv">CV</a></li>
+      <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="row align-items-center g-4">
+
+      <div class="col-lg-7 fadeUp">
+        <span class="pill">
+          <i class="fa-solid fa-star"></i>
+          Portfolio — Étudiant en Génie Logiciel & Réseau
+        </span>
+
+        <h1 class="display-5 mt-3 mb-3">
+          Christ Exaucé NGOULOU<br>
+          <span style="color:var(--main2);">Développement • Réseau • Design</span>
+        </h1>
+
+        <p class="mb-4">
+          Étudiant en 3e année à l’EAD, passionné par les nouvelles technologies.
+          Je construis des compétences solides en développement web, base de données, réseau et virtualisation.
+        </p>
+
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-main text-white" href="#contact">
+            <i class="fa-solid fa-paper-plane me-2"></i> Me contacter
+          </a>
+          <a class="btn btn-soft" href="#cv">
+            <i class="fa-solid fa-file-arrow-down me-2"></i> Télécharger mon CV
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-5 fadeUp">
+        <div class="cardx">
+          <h3 class="h5 mb-2" style="font-weight:950;">📌 Profil rapide</h3>
+          <p class="mb-0" style="color:var(--muted);line-height:1.85;">
+            Étudiant en Génie Logiciel & Administration Réseau.
+            Sérieux, curieux et motivé, je cherche à progresser sur des projets concrets.
+          </p>
+
+          <hr>
+
+          <div>
+            <span class="tag"><i class="fa-solid fa-code"></i> HTML / CSS</span>
+            <span class="tag"><i class="fa-solid fa-network-wired"></i> VLAN</span>
+            <span class="tag"><i class="fa-solid fa-database"></i> MySQL</span>
+            <span class="tag"><i class="fa-solid fa-cube"></i> VMware</span>
+            <span class="tag"><i class="fa-solid fa-pen-nib"></i> Design</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">À propos</h2>
+    <p class="section-sub">
+      Je suis une personne sérieuse, disciplinée et orientée solution.
+      J’aime apprendre rapidement et travailler en équipe.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="cardx">
+          <h3 class="h6 fw-bold">
+            <i class="fa-solid fa-bullseye me-2"></i> Objectif
+          </h3>
+          <p class="mb-0" style="color:var(--muted);line-height:1.85;">
+            Développer mes compétences en développement et administration réseau,
+            et participer à des projets innovants.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="cardx">
+          <h3 class="h6 fw-bold">
+            <i class="fa-solid fa-gem me-2"></i> Qualités
+          </h3>
+          <div>
+            <span class="tag">Travail en équipe</span>
+            <span class="tag">Rigueur</span>
+            <span class="tag">Autonomie</span>
+            <span class="tag">Créatif</span>
+            <span class="tag">Curieux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">Compétences</h2>
+    <p class="section-sub">Une sélection de mes compétences (le reste est dans mon CV).</p>
+
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-code me-2"></i> Développement</h3>
+          <p class="mb-0" style="color:var(--muted);">HTML/CSS • Python (bases) • VS Code</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-database me-2"></i> Base de données</h3>
+          <p class="mb-0" style="color:var(--muted);">MySQL • SQL</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-network-wired me-2"></i> Réseau</h3>
+          <p class="mb-0" style="color:var(--muted);">Packet Tracer • VLAN • notions de routage</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-cube me-2"></i> Virtualisation</h3>
+          <p class="mb-0" style="color:var(--muted);">VMware • VirtualBox</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-pen-nib me-2"></i> Design</h3>
+          <p class="mb-0" style="color:var(--muted);">Photoshop • Illustrator • Canva</p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-screwdriver-wrench me-2"></i> Maintenance</h3>
+          <p class="mb-0" style="color:var(--muted);">Installation • dépannage • bases informatiques</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">Ce que je peux faire pour un projet ou une entreprise.</p>
+
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-laptop-code me-2"></i> Création de sites web</h3>
+          <p class="mb-0" style="color:var(--muted);">
+            Pages modernes, responsive, bien structurées.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-headset me-2"></i> Support & maintenance</h3>
+          <p class="mb-0" style="color:var(--muted);">
+            Dépannage, installation et optimisation.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <h3 class="h6 fw-bold"><i class="fa-solid fa-diagram-project me-2"></i> Réseau & VLAN</h3>
+          <p class="mb-0" style="color:var(--muted);">
+            Topologies, segmentation et simulation.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <h2 class="section-title">Portfolio</h2>
+    <p class="section-sub">
+      Exemples de projets. (Tu peux remplacer par tes vrais projets plus tard.)
+    </p>
+
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <div class="pimg">
+            <img src="p1.jpg" alt="Projet 1">
+          </div>
+          <div class="fw-bold">Mini Portfolio HTML/CSS</div>
+          <div style="color:var(--muted);">Design responsive + structure propre.</div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <div class="pimg">
+            <img src="p2.jpg" alt="Projet 2">
+          </div>
+          <div class="fw-bold">Simulation VLAN</div>
+          <div style="color:var(--muted);">Segmentation réseau sur Packet Tracer.</div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6">
+        <div class="cardx">
+          <div class="pimg">
+            <img src="p3.jpg" alt="Projet 3">
+          </div>
+          <div class="fw-bold">Design Graphique</div>
+          <div style="color:var(--muted);">Affiches, logos, visuels pro.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="cv">
+  <div class="container">
+    <div class="cv-box">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <h2 class="section-title mb-2">📄 Télécharger mon CV</h2>
+          <p class="section-sub mb-0">
+            Toutes mes informations détaillées sont disponibles dans mon CV.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a class="btn btn-main text-white w-100"
+             href="CV_Christ_Ngoulou.pdf"
+             download>
+            <i class="fa-solid fa-download me-2"></i> Télécharger le CV
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Tu peux me contacter directement.</p>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="cardx">
+          <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-address-card me-2"></i> Coordonnées</h3>
+
+          <p class="mb-2">
+            <strong>Email :</strong>
+            <a href="mailto:christexaucengoulou@gm.com">christexaucengoulou@gm.com</a>
+          </p>
+
+          <p class="mb-2"><strong>Téléphone :</strong> +242 06-551-10-47</p>
+
+          <p class="mb-0" style="color:var(--muted);line-height:1.8;">
+            Je réponds rapidement sur WhatsApp et par email.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="cardx">
+          <h3 class="h6 fw-bold mb-3"><i class="fa-solid fa-envelope me-2"></i> Message</h3>
+
+          <form>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Votre nom" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Votre email" required>
+              </div>
+              <div class="col-12">
+                <input type="text" class="form-control" placeholder="Sujet" required>
+              </div>
+              <div class="col-12">
+                <textarea class="form-control" rows="5" placeholder="Votre message..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-main text-white w-100">
+                  <i class="fa-solid fa-paper-plane me-2"></i> Envoyer
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <p class="small text-muted mt-3 mb-0">
+            (Ce formulaire est visuel. Pour le rendre fonctionnel : PHP ou Formspree.)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container text-center">
+    <div>© <span id="yearNow"></span> Christ Exaucé NGOULOU — Portfolio.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("yearNow").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
